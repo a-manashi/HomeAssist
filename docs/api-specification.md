@@ -33,6 +33,7 @@ Errors use the centralized exception envelope (`code`, `message`, HTTP status).
 - Refresh concurrency / logout family revocation: `docs/refresh-concurrency.md`.
 - Client IP trust model: `docs/trusted-proxy.md`.
 - SUPER_ADMIN bootstrap: create leaves `PENDING` + unverified phone; `--promote --yes` is required to promote an existing verified ACTIVE account.
+- Phase 3 catalogue/pricing APIs: see `docs/phase-3-api-reference.md`.
 
 ## Users (self)
 

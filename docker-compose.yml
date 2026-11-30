@@ -74,6 +74,8 @@ services:
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
+      # Host bind keeps Mode A uploads on ./backend/var/media (same path as
+      # Mode B). Production overlay replaces this with a named volume.
       - ./backend:/app
     depends_on:
       mysql:
@@ -98,6 +100,8 @@ services:
       - "${NGINX_PORT:-8080}:80"
     volumes:
       - ./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # Same catalogue tree the backend writes (catalog/ only is served).
+      - ./backend/var/media:/var/www/media:ro
     depends_on:
       backend:
         condition: service_healthy
@@ -143,6 +147,8 @@ services:
 volumes:
   homeassist_mysql_data:
   homeassist_redis_data:
+  # Declared for production overlay (docker-compose.production.yml).
+  homeassist_media_data:
 
 networks:
   homeassist-network:

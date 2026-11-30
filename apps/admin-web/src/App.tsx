@@ -9,6 +9,13 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 import { OtpPage } from '@/pages/OtpPage'
 import { UserDetailPage } from '@/pages/UserDetailPage'
 import { UsersPage } from '@/pages/UsersPage'
+import { AddonsPage } from '@/pages/catalog/AddonsPage'
+import { AreasPage } from '@/pages/catalog/AreasPage'
+import { CategoriesPage } from '@/pages/catalog/CategoriesPage'
+import { PricingPage } from '@/pages/catalog/PricingPage'
+import { ServiceEditPage } from '@/pages/catalog/ServiceEditPage'
+import { ServicesPage } from '@/pages/catalog/ServicesPage'
+import { SubcategoriesPage } from '@/pages/catalog/SubcategoriesPage'
 
 export default function App() {
   return (
@@ -23,6 +30,19 @@ export default function App() {
               <Route index element={<DashboardPage />} />
               <Route path="/users" element={<UsersPage />} />
               <Route path="/users/:userId" element={<UserDetailPage />} />
+              <Route path="/catalog/categories" element={<CategoriesPage />} />
+              <Route
+                path="/catalog/subcategories"
+                element={<SubcategoriesPage />}
+              />
+              <Route path="/catalog/services" element={<ServicesPage />} />
+              <Route
+                path="/catalog/services/:serviceId"
+                element={<ServiceEditPage />}
+              />
+              <Route path="/catalog/pricing" element={<PricingPage />} />
+              <Route path="/catalog/addons" element={<AddonsPage />} />
+              <Route path="/catalog/areas" element={<AreasPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Route>

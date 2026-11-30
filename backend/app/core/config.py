@@ -151,6 +151,17 @@ class Settings(BaseSettings):
         alias="REFRESH_CONCURRENT_CONFLICT_SECONDS",
     )
 
+    # Local catalogue media. Production shares MEDIA_ROOT via a persistent volume
+    # with Nginx; set MEDIA_PUBLIC_BASE_URL to the public origin that serves
+    # /media (API host in Mode B, or the Nginx edge in production).
+    media_root: str = Field(default="var/media", alias="MEDIA_ROOT")
+    media_url_prefix: str = Field(default="/media", alias="MEDIA_URL_PREFIX")
+    media_public_base_url: str = Field(default="", alias="MEDIA_PUBLIC_BASE_URL")
+    media_max_upload_bytes: int = Field(
+        default=5 * 1024 * 1024,
+        alias="MEDIA_MAX_UPLOAD_BYTES",
+    )
+
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
 
     @field_validator("api_prefix")

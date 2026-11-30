@@ -67,7 +67,8 @@ This monorepo contains:
 - `backend/app/database` — SQLAlchemy base/session/health
 - `backend/app/api/v1` — HTTP router mount
 - `backend/app/modules/auth|users|admin` — Phase 2 domain modules
-- `backend/app/cli` — trusted CLI tools (`create_superadmin`)
+- `backend/app/modules/catalog` — Phase 3 service catalogue and pricing
+- `backend/app/cli` — trusted CLI tools (`create_superadmin`, `seed_catalog`)
 - `backend/app/workers` — Celery application
 - `backend/app/integrations` — Redis and future external clients
 - `backend/migrations` — Alembic migrations
@@ -153,17 +154,19 @@ This monorepo contains:
 
 Implement only the currently approved phase.
 
-**Phase 2 (current): Authentication and user management**
+**Phase 3 (current): Service catalogue and pricing management**
 
-In scope: OTP auth, JWT + refresh sessions, roles, profile/addresses, admin user APIs, auth UIs, superadmin CLI.
+In scope: categories/subcategories/services/variants/add-ons, pricing engine (FIXED / STARTING_FROM / HOURLY / INSPECTION_BASED), service areas, public catalogue APIs, admin catalogue CRUD, customer discovery UIs, development seed data.
 
-Do **not** implement Phase 3+:
+Preserve Phase 2 authentication and user management.
 
-- Service catalogue / pricing
-- KYC / documents / skills / availability
-- Booking engine / allocation
-- Payments / notifications beyond OTP
-- Reviews / complaints
+Do **not** implement Phase 4+:
+
+- Professional onboarding / KYC / skills / availability
+- Booking engine / allocation / scheduling
+- Payments / refunds / notifications beyond OTP
+- Reviews / complaints / chat
+- Coupons / loyalty / subscriptions / marketing campaigns
 - Admin analytics dashboards
 
 If a request asks for later-phase business functionality, stop and ask for explicit approval before implementing it.

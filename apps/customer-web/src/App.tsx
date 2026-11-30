@@ -9,6 +9,9 @@ import { LoginPage } from '@/pages/LoginPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { OtpPage } from '@/pages/OtpPage'
 import { ProfilePage } from '@/pages/ProfilePage'
+import { CategoryPage } from '@/pages/CategoryPage'
+import { ServiceDetailPage } from '@/pages/ServiceDetailPage'
+import { ServicesPage } from '@/pages/ServicesPage'
 
 export default function App() {
   return (
@@ -18,6 +21,9 @@ export default function App() {
           <Route element={<AppLayout />}>
             <Route index element={<HomePage />} />
             <Route path="/home" element={<Navigate to="/" replace />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:slug" element={<ServiceDetailPage />} />
+            <Route path="/categories/:slug" element={<CategoryPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/otp" element={<OtpPage />} />
             <Route path="/access-denied" element={<AccessDeniedPage />} />

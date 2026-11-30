@@ -6,11 +6,15 @@ services:
     ports: !reset []
   backend:
     ports: !reset []
-    volumes: !reset []
+    volumes: !override
+      # Persistent catalogue media shared with Nginx (no host bind in prod).
+      - homeassist_media_data:/app/var/media
     environment:
       APP_ENV: production
       TRUSTED_PROXY_IPS: 172.28.0.10
       TRUSTED_CLIENT_IP_HEADER: X-Real-IP
+      # Public origin that serves /media (the Nginx edge). Override in .env.
+      MEDIA_PUBLIC_BASE_URL: ${MEDIA_PUBLIC_BASE_URL:-}
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers"]
   celery:
     volumes: !reset []
@@ -23,3 +27,4 @@ services:
       - ./infrastructure/nginx/nginx.production.conf:/etc/nginx/nginx.conf:ro
       - ${NGINX_TLS_CERT_FILE:?set the Nginx TLS certificate file}:/run/tls/fullchain.pem:ro
       - ${NGINX_TLS_KEY_FILE:?set the Nginx TLS key file}:/run/tls/privkey.pem:ro
+      - homeassist_media_data:/var/www/media:ro

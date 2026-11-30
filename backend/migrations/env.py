@@ -11,6 +11,7 @@ from app.core.config import get_settings
 from app.database.base import Base
 from app.database.session import MYSQL_UTC_CONNECT_ARGS
 from app.modules.auth import models as _auth_models  # noqa: F401
+from app.modules.catalog import models as _catalog_models  # noqa: F401
 from app.modules.users import models as _user_models  # noqa: F401
 
 config = context.config

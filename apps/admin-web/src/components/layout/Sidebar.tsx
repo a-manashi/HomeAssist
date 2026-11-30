@@ -1,10 +1,29 @@
-import { LayoutDashboard, Users } from 'lucide-react'
+import {
+  Boxes,
+  LayoutDashboard,
+  MapPinned,
+  PackagePlus,
+  Tags,
+  Users,
+  Wrench,
+} from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 
 const items = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/users', label: 'Users', icon: Users, end: false },
+  { to: '/catalog/categories', label: 'Categories', icon: Tags, end: false },
+  {
+    to: '/catalog/subcategories',
+    label: 'Subcategories',
+    icon: Boxes,
+    end: false,
+  },
+  { to: '/catalog/services', label: 'Services', icon: Wrench, end: false },
+  { to: '/catalog/pricing', label: 'Pricing', icon: PackagePlus, end: false },
+  { to: '/catalog/addons', label: 'Add-ons', icon: PackagePlus, end: false },
+  { to: '/catalog/areas', label: 'Service Areas', icon: MapPinned, end: false },
 ]
 
 export function Sidebar() {

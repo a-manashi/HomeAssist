@@ -31,6 +31,12 @@ export function AppLayout() {
             </span>
           </Link>
           <div className="flex items-center gap-3">
+            <Link
+              to="/services"
+              className="text-sm text-graphite-700 hover:text-brand-800"
+            >
+              Services
+            </Link>
             <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800">
               Customer Portal
             </span>
@@ -71,7 +77,7 @@ export function AppLayout() {
         <Outlet />
       </main>
       <footer className="border-t border-graphite-200 bg-white py-6 text-center text-sm text-graphite-500">
-        HomeAssist · Kolkata · Phase 2 authentication
+        HomeAssist · Kolkata · Phase 3 catalogue
       </footer>
     </div>
   )

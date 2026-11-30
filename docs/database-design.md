@@ -51,8 +51,22 @@
 | `refresh_tokens` | SHA-256 refresh hashes + family/session rotation (`auth_purpose`) |
 | `login_history` | Auth event audit trail (includes CLI `superadmin_created` / `superadmin_promoted`) |
 
-Migrations: `0001_auth_user_management`, `0002_auth_purpose_and_hardening`, `0003_user_token_version`.
+Migrations: `0001`–`0004` (auth/users), `0005_service_catalogue` (Phase 3).
+
+## Phase 3 tables
+
+| Table | Purpose |
+|---|---|
+| `service_categories` | Top-level catalogue categories |
+| `service_subcategories` | Category children |
+| `services` | Sellable offerings (draft/publish) |
+| `service_gallery_images` | Service gallery URLs |
+| `service_variants` | Selectable variants |
+| `service_pricing` | FIXED/STARTING_FROM/HOURLY/INSPECTION_BASED configs |
+| `service_addons` | Fixed-price optional add-ons |
+| `service_areas` | Coverage localities (Kolkata-ready) |
+| `service_area_services` | Service ↔ area mapping |
 
 ## Explicit non-goals (later phases)
 
-Service catalogue, bookings, payments, KYC documents, reviews, complaints, analytics tables.
+Bookings, payments, KYC documents, reviews, complaints, analytics tables.

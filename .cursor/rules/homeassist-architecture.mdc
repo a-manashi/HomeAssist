@@ -1,5 +1,5 @@
 ---
-description: HomeAssist architecture and Phase 2 boundaries
+description: HomeAssist architecture and Phase 3 boundaries
 alwaysApply: true
 ---
 
@@ -13,9 +13,10 @@ alwaysApply: true
 - Keep Celery limited to infrastructure foundation until async business work is approved.
 - Read and obey `AGENTS.md` before substantial changes.
 
-# Phase 2 Boundaries (current)
+# Phase 3 Boundaries (current)
 
-- Authentication, sessions, roles, profile/addresses, admin user APIs, and auth UIs are in scope.
-- Do **not** implement Phase 3+: service catalogue/pricing, KYC/docs/skills/availability, bookings, payments, notifications beyond OTP, reviews, complaints, analytics.
+- Service catalogue, pricing engine, service areas, public catalogue APIs, admin catalogue CRUD, and customer discovery UIs are in scope.
+- Preserve Phase 2 authentication, sessions, roles, profile/addresses, and admin user APIs.
+- Do **not** implement Phase 4+: KYC/docs/skills/availability, bookings, payments, notifications beyond OTP, reviews, complaints, analytics.
 - Do not create business database tables outside approved Alembic migrations for the active phase.
-- Do not introduce a shared frontend `packages/` workspace in Phase 2 — keep auth helpers duplicated per app.
+- Do not introduce a shared frontend `packages/` workspace — keep helpers duplicated per app unless explicitly approved.

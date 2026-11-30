@@ -1,18 +1,18 @@
 # Development Roadmap
 
-Phase 1 foundation is complete. **Phase 2 (current)** is authentication and user management. Later phases require explicit approval.
+Phase 1–2 are complete. **Phase 3 (current)** is service catalogue and pricing management. Later phases require explicit approval.
 
 ## Phase 1 — Technical foundation
 
 Monorepo, three frontends, FastAPI, MySQL, Redis, Celery, Docker Compose, docs, tests.
 
-## Phase 2 — Authentication and user management (current)
+## Phase 2 — Authentication and user management
 
 OTP login, JWT access + rotating refresh cookies, roles, profile/addresses, admin user APIs, superadmin CLI, auth UIs.
 
-## Phase 3 — Service catalogue and pricing
+## Phase 3 — Service catalogue and pricing (current)
 
-Service categories, offerings, pricing rules for Kolkata launch.
+Service categories, subcategories, services, variants, add-ons, pricing engine, service areas, public catalogue APIs, admin CRUD, customer discovery.
 
 ## Phase 4 — Professional onboarding
 

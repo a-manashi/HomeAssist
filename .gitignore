@@ -55,6 +55,9 @@ coverage/
 # Docker
 .docker/
 
+# Local catalogue media uploads (persistent volume / host path)
+backend/var/
+
 # Misc
 *.tmp
 *.temp
