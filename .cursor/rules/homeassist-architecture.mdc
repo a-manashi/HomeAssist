@@ -1,0 +1,21 @@
+---
+description: HomeAssist architecture and Phase 1 boundaries
+alwaysApply: true
+---
+
+# HomeAssist Architecture Rules
+
+- This repository is a modular monolith monorepo.
+- Three React apps live under `apps/` (customer, professional, admin).
+- One FastAPI backend lives under `backend/`.
+- One MySQL database and one Redis instance are used via Docker Compose.
+- Do not introduce microservices or Kubernetes.
+- Keep Celery limited to infrastructure foundation until async business work is approved.
+- Read and obey `AGENTS.md` before substantial changes.
+
+# Phase 1 Boundaries
+
+- Implement technical foundations, placeholders, infrastructure, docs, and tests only.
+- Do not implement authentication, bookings, payments, catalogue, KYC, allocation, or admin analytics.
+- Do not create business database tables outside approved Alembic migrations for the active phase.
+- JWT env vars are reserved; do not build auth flows in Phase 1.

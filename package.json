@@ -1,0 +1,30 @@
+{
+  "name": "homeassist",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HomeAssist — home services marketplace monorepo",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:customer": "npm run dev --workspace=apps/customer-web",
+    "dev:professional": "npm run dev --workspace=apps/professional-web",
+    "dev:admin": "npm run dev --workspace=apps/admin-web",
+    "dev:all": "concurrently -n customer,professional,admin -c teal,blue,magenta \"npm run dev:customer\" \"npm run dev:professional\" \"npm run dev:admin\"",
+    "build": "npm run build --workspaces --if-present",
+    "build:customer": "npm run build --workspace=apps/customer-web",
+    "build:professional": "npm run build --workspace=apps/professional-web",
+    "build:admin": "npm run build --workspace=apps/admin-web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "preview:customer": "npm run preview --workspace=apps/customer-web",
+    "preview:professional": "npm run preview --workspace=apps/professional-web",
+    "preview:admin": "npm run preview --workspace=apps/admin-web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

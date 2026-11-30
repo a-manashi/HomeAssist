@@ -1,0 +1,21 @@
+---
+description: HomeAssist coding and API standards
+alwaysApply: true
+---
+
+# Coding Standards
+
+- Python 3.12 with type hints; FastAPI + SQLAlchemy 2.x + Pydantic v2.
+- Never put database queries in route handlers.
+- Use dependency injection and keep config in `app/core`.
+- TypeScript strict mode for all frontend apps.
+- Prefer shared visual language (teal/graphite) without overdesigning.
+- Never hardcode or log secrets.
+- Prefer UTC for stored timestamps.
+- Add or update tests for infrastructure-facing changes.
+
+# API Standards
+
+- Versioned under `/api/v1`.
+- Return structured JSON errors via centralized handlers.
+- Health/readiness endpoints must not expose credentials or stack traces.
