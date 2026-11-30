@@ -23,11 +23,11 @@ This monorepo contains:
 - Three independently runnable React + Vite apps
 - One shared FastAPI application
 - One MySQL database (`homeassist_db`)
-- Redis for cache/broker infrastructure
+- Redis for cache/broker infrastructure and OTP rate limits
 - Celery for future asynchronous work
 - Docker Compose for local infrastructure only
 - No Kubernetes
-- No unnecessary architectural complexity
+- No shared frontend `packages/` workspace in Phase 2 (duplicate auth helpers per app)
 
 ## Technology stack
 
@@ -36,11 +36,10 @@ This monorepo contains:
 - React + TypeScript (strict)
 - Vite
 - Tailwind CSS
-- shadcn/ui-compatible utilities (`cn`, design tokens)
 - React Router
 - TanStack Query
-- Zustand
-- Axios
+- Zustand (access token kept in memory)
+- Axios (`withCredentials` for refresh cookie)
 - Lucide React
 
 ### Backend
@@ -50,6 +49,7 @@ This monorepo contains:
 - SQLAlchemy 2.x + PyMySQL
 - Alembic
 - Pydantic v2 + pydantic-settings
+- PyJWT + phonenumbers
 - Redis + Celery
 - pytest, Ruff, mypy
 
@@ -63,13 +63,14 @@ This monorepo contains:
 ## Directory conventions
 
 - `apps/*` — frontend applications only
-- `backend/app/core` — config, logging, exceptions, constants
+- `backend/app/core` — config, logging, exceptions, security, phone helpers
 - `backend/app/database` — SQLAlchemy base/session/health
-- `backend/app/api/v1` — HTTP routers and schemas
-- `backend/app/modules` — future business modules (empty in Phase 1)
+- `backend/app/api/v1` — HTTP router mount
+- `backend/app/modules/auth|users|admin` — Phase 2 domain modules
+- `backend/app/cli` — trusted CLI tools (`create_superadmin`)
 - `backend/app/workers` — Celery application
-- `backend/app/integrations` — external clients (Redis, later gateways)
-- `backend/migrations` — Alembic migrations only
+- `backend/app/integrations` — Redis and future external clients
+- `backend/migrations` — Alembic migrations
 - `infrastructure` — Docker/MySQL/Nginx assets
 - `docs` — architecture and process documentation
 - `scripts` — developer convenience scripts
@@ -83,7 +84,7 @@ This monorepo contains:
 - Monetary values: `DECIMAL` (never float)
 - Prefer explicit primary keys and indexed foreign keys
 - Schema changes only through Alembic
-- Phase 1 must not create business tables (`users`, `bookings`, `services`, etc.)
+- Phase 2 tables: `users`, `roles`, `user_roles`, `user_addresses`, `otp_verifications`, `refresh_tokens`, `login_history`
 
 ## API conventions
 
@@ -95,8 +96,11 @@ This monorepo contains:
   - `GET /health`
   - `GET /api/v1/health`
   - `GET /api/v1/health/ready`
+- Auth: `/api/v1/auth/*`
+- Users: `/api/v1/users/me*`
+- Admin: `/api/v1/admin/*` (ADMIN / SUPER_ADMIN)
 - Do not place SQL/query logic inside route handlers
-- Use dependency injection and service/repository layers for business logic (future phases)
+- Use dependency injection and service/repository layers
 
 ## Coding standards
 
@@ -105,30 +109,43 @@ This monorepo contains:
 - Prefer clear names over abbreviations
 - Keep modules small and cohesive
 - No hardcoded secrets
-- Do not log secrets or credentials
+- Do not log secrets, OTP codes, or credentials
 - Match existing style; avoid drive-by refactors
-- Frontend placeholder pages only in Phase 1
+- Keep Phase 1 teal/graphite visual language
+
+## Runtime modes
+
+- **Mode A (default):** MySQL + Redis + backend + Celery via Docker Compose. API at `localhost:8000`. Do not also run host Uvicorn on `:8000`.
+- **Mode B:** Compose runs MySQL/Redis only; stop `backend`/`celery` containers; run Uvicorn/Celery on the host with `MYSQL_HOST=127.0.0.1`, `MYSQL_PORT=3307`, Redis on `127.0.0.1:6379`.
+- SQLAlchemy and Alembic share `build_database_url()` / `Settings.database_url`.
+- Node.js engine requirement: `^20.19.0 || ^22.13.0 || >=24`.
 
 ## Security principles
 
 - Secrets live in environment variables (`.env` is gitignored)
-- `.env.example` is committed and must not contain production secrets
-- CORS limited to known frontend origins
-- JWT settings are reserved for Phase 2 — do not implement auth flows yet
-- Validate configuration at startup
+- `.env.example` is committed with development placeholders only
+- Application code must not embed insecure runtime password/JWT/OTP defaults
+- Missing/blank required DB/Redis/Celery/JWT/OTP settings fail startup
+- Production rejects known placeholder secrets and `OTP_PROVIDER=development`
+- CORS limited to known frontend origins; cookie refresh/logout require Origin/Referer CSRF checks
+- OTP stored as HMAC-SHA256 with `OTP_HASH_PEPPER`; refresh tokens as SHA-256 hashes only
+- Access JWT ~15m via `Authorization: Bearer`; refresh via HttpOnly cookie with rotation + reuse detection
+- SUPER_ADMIN bootstrap only via `python -m app.cli.create_superadmin`
+- Never log passwords, OTP values, database URLs containing credentials, or JWT secrets
 
 ## Testing requirements
 
-- Backend: pytest for health, config, DB/Redis connectivity, Celery init
-- Frontend: lint, typecheck, production builds
-- Docker: MySQL/Redis/backend/Celery start and connectivity
-- Prefer real local integration for infrastructure smoke tests
-- Mocks are acceptable for pure unit tests only
+- Standard workflow: `scripts/test.sh` or `scripts/test.ps1`
+- Must cover frontend lint, typecheck, production builds; backend ruff, mypy, pytest
+- Integration tests must exercise MySQL, Redis, auth flows, and Celery worker round-trip
+- Unexpected connectivity failures fail the suite (no silent skips)
+- Optional skip only via explicit `HOMEASSIST_SKIP_INTEGRATION=1`
+- Tests use the same Settings/URL builder as the application
 
 ## Git workflow
 
 - Small, focused commits
-- Imperative commit subjects (e.g., `Add health readiness checks`)
+- Imperative commit subjects
 - Do not commit `.env`, credentials, or generated secrets
 - Do not push unless explicitly requested
 
@@ -136,16 +153,17 @@ This monorepo contains:
 
 Implement only the currently approved phase.
 
-**Phase 1 (current): technical foundation only**
+**Phase 2 (current): Authentication and user management**
 
-Do **not** implement:
+In scope: OTP auth, JWT + refresh sessions, roles, profile/addresses, admin user APIs, auth UIs, superadmin CLI.
 
-- Registration / OTP / login / JWT auth flows
-- User or professional management / KYC
+Do **not** implement Phase 3+:
+
 - Service catalogue / pricing
+- KYC / documents / skills / availability
 - Booking engine / allocation
-- Payments / notifications
+- Payments / notifications beyond OTP
 - Reviews / complaints
-- Admin analytics
+- Admin analytics dashboards
 
 If a request asks for later-phase business functionality, stop and ask for explicit approval before implementing it.

@@ -24,15 +24,21 @@ export function HomePage() {
           </span>
           <span className="inline-flex items-center gap-2 rounded-xl bg-graphite-100 px-4 py-2 text-sm text-graphite-700">
             <Shield className="h-4 w-4" aria-hidden />
-            Phase 1 technical foundation
+            Phase 2 authentication
           </span>
+          <a
+            href="/login"
+            className="inline-flex items-center rounded-xl bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800"
+          >
+            Sign in with OTP
+          </a>
         </div>
       </section>
 
       <section className="mt-10 grid gap-4 sm:grid-cols-3">
         {[
-          'Clean React + TypeScript app shell',
-          'API client and state management ready',
+          'OTP login with secure refresh sessions',
+          'Profile and address management',
           'No booking flows yet — by design',
         ].map((item) => (
           <div

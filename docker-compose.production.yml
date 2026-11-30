@@ -1,0 +1,25 @@
+# Apply with docker-compose.yml. Only Nginx publishes a public TLS port.
+services:
+  mysql:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  backend:
+    ports: !reset []
+    volumes: !reset []
+    environment:
+      APP_ENV: production
+      TRUSTED_PROXY_IPS: 172.28.0.10
+      TRUSTED_CLIENT_IP_HEADER: X-Real-IP
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers"]
+  celery:
+    volumes: !reset []
+    environment:
+      APP_ENV: production
+  nginx:
+    ports: !override
+      - "${NGINX_TLS_PORT:-443}:443"
+    volumes: !override
+      - ./infrastructure/nginx/nginx.production.conf:/etc/nginx/nginx.conf:ro
+      - ${NGINX_TLS_CERT_FILE:?set the Nginx TLS certificate file}:/run/tls/fullchain.pem:ro
+      - ${NGINX_TLS_KEY_FILE:?set the Nginx TLS key file}:/run/tls/privkey.pem:ro

@@ -24,8 +24,8 @@ export function DashboardPage() {
       <section className="rounded-2xl border border-graphite-200 bg-white p-6 shadow-sm">
         <h2 className="text-2xl font-semibold text-graphite-900">Dashboard</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-graphite-600">
-          HomeAssist admin foundation for Kolkata operations. This placeholder
-          confirms layout, routing, and shared design tokens only.
+          HomeAssist admin foundation for Kolkata operations. Phase 2 unlocks
+          OTP authentication and user status management.
         </p>
       </section>
 

@@ -15,8 +15,14 @@ export function HomePage() {
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-graphite-600">
           Portal foundation for verified home-service professionals in Kolkata.
-          Registration, jobs, and earnings arrive in later phases.
+          Sign in with OTP if your account already has the PROFESSIONAL role.
         </p>
+        <a
+          href="/login"
+          className="mt-6 inline-flex rounded-xl bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800"
+        >
+          Professional sign in
+        </a>
       </section>
 
       <section className="mt-10 grid gap-4 sm:grid-cols-2">

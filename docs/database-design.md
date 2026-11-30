@@ -11,7 +11,7 @@
 
 ## Naming
 
-- Tables: `snake_case`, plural nouns (`service_categories`)
+- Tables: `snake_case`, plural nouns (`user_addresses`)
 - Columns: `snake_case`
 - Boolean columns: `is_` / `has_` prefixes when clarity helps
 - Foreign keys: `<referenced_table_singular>_id`
@@ -20,29 +20,39 @@
 
 ## Keys and relationships
 
-- Prefer surrogate integer/`BIGINT` primary keys unless a natural key is clearly better
-- Foreign keys must be explicit
-- Index foreign key columns used in joins/filters
-- Soft deletes, when introduced, should use `deleted_at` rather than hard deletes for operational records
+- Prefer surrogate `BIGINT` primary keys
+- Foreign keys must be explicit and indexed
+- Soft deletes use `deleted_at` where applicable (`users`)
 
 ## Money and precision
 
-- Store monetary amounts as `DECIMAL(12,2)` (or domain-specific precision)
-- Never use floating-point types for money
+- Store monetary amounts as `DECIMAL` (never float) when payments arrive later
 
 ## Time
 
-- Persist timestamps in **UTC**
+- Persist timestamps in **UTC** (`DateTime(timezone=True)` / MySQL `DATETIME`)
 - Application display timezone is `Asia/Kolkata`
-- Prefer `DATETIME(6)` / timezone-aware application handling via UTC convention
+- Compare naive MySQL values as UTC in application code (`as_utc`)
 
 ## Migration strategy
 
 - All schema changes go through Alembic under `backend/migrations`
-- Phase 1 initializes an empty migration history (no business tables)
-- Business schema arrives in later phases with reviewed migrations
-- Do not hand-edit production databases
+- Phase 2 revision: `0001_auth_user_management`
 
-## Phase 1 boundary
+## Phase 2 tables
 
-Do not create tables for users, bookings, services, professionals, payments, or assignments yet.
+| Table | Purpose |
+|---|---|
+| `users` | Account identity (unique E.164 `phone_number`); `token_version` for immediate bearer invalidation |
+| `roles` | Seeded: `CUSTOMER`, `PROFESSIONAL`, `ADMIN`, `SUPER_ADMIN` |
+| `user_roles` | Unique `(user_id, role_id)` |
+| `user_addresses` | Customer service addresses (scoped by `user_id`) |
+| `otp_verifications` | HMAC OTP hashes (never plaintext); single-consume under row lock |
+| `refresh_tokens` | SHA-256 refresh hashes + family/session rotation (`auth_purpose`) |
+| `login_history` | Auth event audit trail (includes CLI `superadmin_created` / `superadmin_promoted`) |
+
+Migrations: `0001_auth_user_management`, `0002_auth_purpose_and_hardening`, `0003_user_token_version`.
+
+## Explicit non-goals (later phases)
+
+Service catalogue, bookings, payments, KYC documents, reviews, complaints, analytics tables.

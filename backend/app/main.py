@@ -17,6 +17,11 @@ from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
 from app.integrations.redis_client import close_redis_client
 
+# Import models so Alembic/metadata and mappers are registered.
+from app.modules.auth import models as _auth_models  # noqa: F401
+from app.modules.auth.otp_provider import get_otp_provider
+from app.modules.users import models as _user_models  # noqa: F401
+
 settings = get_settings()
 configure_logging(settings.log_level)
 logger = get_logger(__name__)
@@ -24,6 +29,8 @@ logger = get_logger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    # Fail fast if OTP provider configuration is unsafe.
+    get_otp_provider(settings)
     logger.info(
         "Starting %s (%s) env=%s",
         settings.app_name,

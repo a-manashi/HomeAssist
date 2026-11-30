@@ -1,0 +1,72 @@
+import { FormEvent, useState } from 'react'
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
+import { requestOtp } from '@/lib/auth-api'
+import { useAuthStore } from '@/store/auth-store'
+
+export function LoginPage() {
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const accessToken = useAuthStore((s) => s.accessToken)
+  const [phone, setPhone] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+
+  if (accessToken) {
+    return <Navigate to="/" replace />
+  }
+
+  async function onSubmit(event: FormEvent) {
+    event.preventDefault()
+    setError(null)
+    setLoading(true)
+    try {
+      const result = await requestOtp(phone.trim())
+      navigate('/otp', {
+        state: {
+          phone_number: result.phone_number,
+          debug_otp: result.debug_otp,
+        },
+      })
+    } catch {
+      setError('Could not send OTP.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-graphite-50 px-4">
+      <div className="w-full max-w-md rounded-2xl border border-graphite-200 bg-white p-8 shadow-sm">
+        <h1 className="text-2xl font-semibold text-graphite-900">Admin sign in</h1>
+        <p className="mt-2 text-sm text-graphite-600">
+          ADMIN / SUPER_ADMIN accounts only. Bootstrap via CLI if needed.
+        </p>
+        {params.get('reason') === 'session_expired' ? (
+          <p className="mt-4 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            Your session expired. Please sign in again.
+          </p>
+        ) : null}
+        <form onSubmit={onSubmit} className="mt-8 space-y-4">
+          <label className="block text-sm font-medium">
+            Mobile number
+            <input
+              type="tel"
+              required
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="mt-1 w-full rounded-xl border border-graphite-300 px-3 py-2.5"
+            />
+          </label>
+          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          >
+            {loading ? 'Sending…' : 'Continue'}
+          </button>
+        </form>
+      </div>
+    </div>
+  )
+}

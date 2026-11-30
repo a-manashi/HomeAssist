@@ -1,26 +1,29 @@
-.PHONY: help install env up down reset logs backend-test frontend-lint frontend-typecheck frontend-build test health migrate migrate-status celery
+.PHONY: help install env up up-infra down reset logs backend-test frontend-lint frontend-typecheck frontend-build test health migrate migrate-status migrate-docker celery
 
 help:
 	@echo "HomeAssist development commands"
 	@echo ""
 	@echo "  make env                 Copy .env.example to .env if missing"
 	@echo "  make install             Install npm workspace dependencies"
-	@echo "  make up                  Start MySQL, Redis, backend, Celery"
+	@echo "  make up                  Mode A: MySQL + Redis + backend + Celery"
+	@echo "  make up-infra            Mode B deps: MySQL + Redis only"
 	@echo "  make down                Stop containers (preserve volumes)"
-	@echo "  make reset               Remove containers and volumes (destructive)"
+	@echo "  make reset               Print destructive reset guidance"
 	@echo "  make logs                Tail Docker Compose logs"
 	@echo "  make health              Run health-check script"
-	@echo "  make test                Run frontend checks + backend tests"
+	@echo "  make test                Full Phase 1 verification workflow"
 	@echo "  make frontend-lint       Lint all frontend apps"
 	@echo "  make frontend-typecheck  TypeScript check all frontend apps"
 	@echo "  make frontend-build      Production build all frontend apps"
 	@echo "  make backend-test        Run pytest"
-	@echo "  make migrate             alembic upgrade head"
-	@echo "  make migrate-status      alembic current"
-	@echo "  make celery              Start Celery worker (host-side)"
+	@echo "  make migrate-docker      alembic upgrade head (Mode A container)"
+	@echo "  make migrate             alembic upgrade head (Mode B host)"
+	@echo "  make migrate-status      alembic current (Mode B host)"
+	@echo "  make celery              Start Celery worker (Mode B host)"
 	@echo ""
-	@echo "Frontend (host):  npm run dev:customer | dev:professional | dev:admin | dev:all"
-	@echo "Backend (host):   cd backend && uvicorn app.main:app --reload --host 0.0.0.0 --port 8000"
+	@echo "Mode A API: docker compose up -d --build"
+	@echo "Mode B API: stop backend/celery containers, then host uvicorn on :8000"
+	@echo "Frontends:  npm run dev:customer | dev:professional | dev:admin | dev:all"
 
 env:
 	@if not exist .env copy .env.example .env
@@ -30,6 +33,9 @@ install:
 
 up:
 	docker compose up -d --build
+
+up-infra:
+	docker compose up -d mysql redis
 
 down:
 	docker compose down
@@ -58,6 +64,9 @@ frontend-build:
 
 backend-test:
 	cd backend && python -m pytest -v
+
+migrate-docker:
+	docker compose exec backend alembic upgrade head
 
 migrate:
 	cd backend && alembic upgrade head

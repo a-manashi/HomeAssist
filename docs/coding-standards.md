@@ -41,10 +41,28 @@
 - Structured, level-based logs
 - Never log passwords, tokens, or full connection strings
 
+## Secrets and configuration
+
+- Load secrets from environment / `.env` only
+- Do not hardcode runtime DB passwords or JWT secrets in application code
+- Reject blank required settings; reject placeholder secrets when `APP_ENV=production`
+- Reject `OTP_PROVIDER=development` when `APP_ENV=production`
+- Never log credentials, OTP codes, or URLs that embed passwords
+
+## Auth (Phase 2)
+
+- Phone numbers normalized to E.164 (`phonenumbers`, default region `IN`)
+- OTP hashed with HMAC-SHA256 + `OTP_HASH_PEPPER`
+- Access JWT in memory on frontends; refresh token only as HttpOnly cookie
+- Cookie refresh/logout require CSRF Origin/Referer checks against `CORS_ORIGINS`
+- Do not introduce a shared FE package for auth helpers in Phase 2
+
 ## Testing
 
-- pytest for backend
+- Use `scripts/test.sh` / `scripts/test.ps1` for the standard workflow
+- pytest for backend unit + integration checks
 - ESLint + `tsc` + Vite build for frontend
+- MySQL/Redis/Celery integration failures must fail (unless `HOMEASSIST_SKIP_INTEGRATION=1`)
 - Prefer real Docker dependencies for infrastructure smoke verification
 
 ## Git commits

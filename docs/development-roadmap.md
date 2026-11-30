@@ -1,14 +1,14 @@
 # Development Roadmap
 
-Phase 1 is complete when the technical foundation is verified. Later phases require explicit approval.
+Phase 1 foundation is complete. **Phase 2 (current)** is authentication and user management. Later phases require explicit approval.
 
-## Phase 1 — Technical foundation (current)
+## Phase 1 — Technical foundation
 
 Monorepo, three frontends, FastAPI, MySQL, Redis, Celery, Docker Compose, docs, tests.
 
-## Phase 2 — Authentication and user management
+## Phase 2 — Authentication and user management (current)
 
-Registration, OTP/login, JWT sessions, roles, profile basics.
+OTP login, JWT access + rotating refresh cookies, roles, profile/addresses, admin user APIs, superadmin CLI, auth UIs.
 
 ## Phase 3 — Service catalogue and pricing
 

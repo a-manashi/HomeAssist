@@ -1,11 +1,10 @@
-import { LayoutDashboard, Settings, Users } from 'lucide-react'
+import { LayoutDashboard, Users } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 
 const items = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/users', label: 'Users', icon: Users, disabled: true },
-  { to: '/settings', label: 'Settings', icon: Settings, disabled: true },
+  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/users', label: 'Users', icon: Users, end: false },
 ]
 
 export function Sidebar() {
@@ -16,18 +15,15 @@ export function Sidebar() {
         <p className="text-xs text-graphite-500">Admin Console</p>
       </div>
       <nav className="flex flex-1 flex-col gap-1 p-3" aria-label="Admin">
-        {items.map(({ to, label, icon: Icon, disabled }) => (
+        {items.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
             to={to}
-            onClick={(event) => {
-              if (disabled) event.preventDefault()
-            }}
+            end={end}
             className={({ isActive }) =>
               cn(
                 'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
-                disabled && 'cursor-not-allowed opacity-50',
-                isActive && !disabled
+                isActive
                   ? 'bg-brand-50 text-brand-800'
                   : 'text-graphite-600 hover:bg-graphite-50',
               )
@@ -35,11 +31,6 @@ export function Sidebar() {
           >
             <Icon className="h-4 w-4" aria-hidden />
             {label}
-            {disabled ? (
-              <span className="ml-auto text-[10px] uppercase tracking-wide text-graphite-400">
-                Later
-              </span>
-            ) : null}
           </NavLink>
         ))}
       </nav>

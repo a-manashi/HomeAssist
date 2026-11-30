@@ -23,7 +23,7 @@ warn_return_any = true
 warn_unused_configs = true
 mypy_path = "."
 packages = ["app"]
-plugins = []
+plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
 module = ["celery.*", "pymysql.*"]

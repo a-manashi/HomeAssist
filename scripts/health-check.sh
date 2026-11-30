@@ -37,8 +37,8 @@ check_tcp() {
 }
 
 echo "HomeAssist health check"
-check_tcp "mysql" "127.0.0.1" 3306
-check_tcp "redis" "127.0.0.1" 6379
+check_tcp "mysql" "127.0.0.1" "${MYSQL_HOST_PORT:-3307}"
+check_tcp "redis" "127.0.0.1" "${REDIS_HOST_PORT:-6379}"
 check_http "fastapi" "http://127.0.0.1:8000/health"
 check_http "customer" "http://127.0.0.1:5173"
 check_http "professional" "http://127.0.0.1:5174"
